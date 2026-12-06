@@ -46,10 +46,6 @@ h2{font-size:clamp(34px,4.4vw,62px);font-weight:850}
 }
 .btn:active{transform:scale(.97)}
 
-/* ===== Entwurf-Hinweis (Regel 22) ===== */
-.entwurf{position:fixed;inset:0 0 auto 0;z-index:70;background:var(--cellar);color:rgba(251,245,232,.86);font-size:12.5px;line-height:1.4;text-align:center;padding:6px 16px;transition:transform .45s var(--ease)}
-.entwurf b{color:var(--gold2);font-weight:700}
-html.bar-off .entwurf{transform:translateY(-102%)}
 
 /* ===== Header ===== */
 .hdr{position:fixed;left:0;right:0;top:var(--bar);z-index:60;height:var(--hdr);transition:top .45s var(--ease),background-color .35s,box-shadow .35s;color:var(--milk)}
@@ -413,8 +409,6 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(../img/p
 .hdr.solid{background:rgba(251,245,232,.95);color:var(--ink);box-shadow:0 8px 24px rgba(74,46,22,.12)}
 .hdr.solid .brand span{color:var(--red)}
 @media (hover:hover){.hdr.solid .nav a:hover{background:rgba(227,167,47,.18);color:var(--rind2)}}
-.entwurf{background:#efe4cc;color:var(--ink)}
-.entwurf b{color:var(--rind2)}
 .hero-bar{background:rgba(251,245,232,.94);color:var(--ink);border-top:0}
 @media (hover:hover){.hero-bar a:hover{color:var(--red)}}
 .weg:after{background:linear-gradient(180deg,rgba(251,245,232,1) 0,rgba(251,245,232,0) 22%,rgba(20,16,11,0) 42%,rgba(20,16,11,.8) 100%)}
@@ -492,9 +486,8 @@ body:before,.ftex i{background:var(--fon)!important;opacity:1!important}
 /* Kopfleiste neben dem Namen (unten rechts deckte «Schwarzer Wolf»). Telefon: in die Kopfleiste zwischen Name und Telefonknopf – deckt keinen Text */
 @media (max-width:700px){.fw{box-shadow:none;background:transparent}}
 </style>
-</head>
+<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style></head>
 <body>
-<div class="entwurf" id="entwurf"><b>Website-Entwurf von Julia &amp; Robin Mirku</b> · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv.</div>
 
 <header class="hdr" id="hdr">
   <div class="wrap">
@@ -659,7 +652,7 @@ body:before,.ftex i{background:var(--fon)!important;opacity:1!important}
   </div>
 </section>
 </main>
-<footer><div class="wrap"><span>Käserei Kreuzstrasse · Stefan &amp; Franziska Jud · Chrüzstrasse 781 · 9113 Degersheim</span><a href="tel:+41713711116">071 371 11 16</a><span>Website-Entwurf · nur zur Ansicht</span></div></footer>
+<footer><div class="wrap"><span>Käserei Kreuzstrasse · Stefan &amp; Franziska Jud · Chrüzstrasse 781 · 9113 Degersheim</span><a href="tel:+41713711116">071 371 11 16</a><span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span></div></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true"><img alt=""><button aria-label="Schliessen">×</button></div>
 
@@ -672,7 +665,7 @@ QA('img').forEach(i=>{ const h=()=>{i.style.visibility='hidden'; const w=i.close
 
 /* --- Entwurf-Leiste (Regel 22) --- */
 const bar=Q('#entwurf'), hdr=Q('#hdr');
-const size=()=>{const h=bar.offsetHeight; html.style.setProperty('--bar0',h+'px'); if(!html.classList.contains('bar-off')) html.style.setProperty('--bar',h+'px');};
+const size=()=>{const h=bar?bar.offsetHeight:0; html.style.setProperty('--bar0',h+'px'); if(!html.classList.contains('bar-off')) html.style.setProperty('--bar',h+'px');};
 size(); addEventListener('resize',size);
 const barOff=()=>{ if(html.classList.contains('bar-off')) return; html.classList.add('bar-off'); html.style.setProperty('--bar','0px'); };
 const onScroll=()=>{ const y=scrollY; if(y>8) barOff(); hdr.classList.toggle('solid', y>innerHeight*.6); };
